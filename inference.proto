@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package inference;
+
+service Inference {
+  rpc Predict(stream VideoFrame) returns (PredictionResponse) {}
+}
+
+message VideoFrame {
+  bytes chunk = 1;
+}
+
+message PredictionResponse {
+  string predicted_sign = 1;
+  float confidence = 2;
+}
